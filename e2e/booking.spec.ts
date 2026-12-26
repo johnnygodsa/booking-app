@@ -20,6 +20,8 @@ test('a customer books and the shop sees it in the calendar', async ({ page }) =
   await page.getByRole('button', { name: 'Sign in' }).click();
   const event = page.getByRole('button', { name: /^Morgan Vale, Beard trim with June/ });
   await expect(page.getByRole('button', { name: 'Week' })).toHaveAttribute('aria-pressed', 'true');
+  // Wait for the week to load before deciding whether the booking falls in the next one.
+  await expect(page.getByText(/^(\d+ bookings|No bookings in this period\.)$/)).toBeVisible();
   if (!(await event.isVisible())) await page.getByRole('button', { name: 'Next' }).click();
   await expect(event).toBeVisible();
 
